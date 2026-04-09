@@ -1,0 +1,125 @@
+/* ─── Reset ─── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: #fff;
+  overflow: hidden;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.4s;
+}
+svg { width: 100%; height: 100%; cursor: grab; }
+svg:active { cursor: grabbing; }
+
+/* ─── Nodes ─── */
+.nd { cursor: pointer; transition: opacity 0.3s; }
+.nd.dm { opacity: 0.12; }
+.nd text { pointer-events: none; }
+.bg { transition: opacity 0.3s; }
+.bg.dm { opacity: 0.12; }
+
+/* ─── Connection lines ─── */
+.cn { display: none; transition: opacity 0.3s; pointer-events: none; }
+.cn.sh { display: block; opacity: 0.65; }
+
+/* ─── Tooltip ─── */
+#tt {
+  display: none; position: fixed; z-index: 9999;
+  background: #fff; color: #333;
+  border: 1px solid #ddd; border-radius: 4px;
+  padding: 8px 12px; max-width: 250px; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  pointer-events: none;
+}
+#tt b { display: block; font-size: 13px; color: #1a1a2e; }
+#tt .s { font-size: 10px; color: #888; margin-top: 2px; }
+
+/* ─── Control panel ─── */
+.ct {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 3px;
+  z-index: 100; background: rgba(255,255,255,0.92);
+  padding: 5px; border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.ct button {
+  background: #fff; border: 1px solid #ddd; color: #555;
+  border-radius: 3px; width: 26px; height: 26px;
+  cursor: pointer; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ct button:hover { background: #eee; }
+.ct-divider { height: 1px; background: #ddd; margin: 3px 0; }
+
+/* ─── Toggle switch ─── */
+.tg {
+  display: flex; align-items: center; gap: 5px;
+  cursor: pointer; font-size: 9px; color: #666; margin: 2px 0;
+}
+.ts {
+  width: 20px; height: 3px; background: #ccc;
+  border-radius: 8px; position: relative; transition: 0.3s;
+}
+.ts::after {
+  content: ''; position: absolute;
+  width: 9px; height: 9px; background: #fff;
+  border: 1px solid #ccc; border-radius: 50%;
+  top: -3px; left: 0; transition: 0.3s;
+}
+.tg.on .ts { background: #1dd500; }
+.tg.on .ts::after { left: 11px; border-color: #1dd500; }
+
+/* ─── Legend ─── */
+#legend {
+  position: fixed; right: 10px; top: 10px; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid #ddd; border-radius: 8px;
+  padding: 10px 14px; font-size: 10px; color: #666;
+  max-width: 200px; box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+#legend b { color: #1a1f36; font-size: 11px; }
+#legend .lr { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+#legend .lc { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+#legend .ld { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── Load animation ─── */
+.ring-anim { opacity: 0; transition: opacity 0.5s ease-out; }
+
+/* ─── Dark mode ─── */
+body.dark { background: #0f1a2e; }
+body.dark #tt {
+  background: #1e293b; color: #e2e8f0;
+  border-color: #334155; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+body.dark #tt b { color: #93c5fd; }
+body.dark #tt .s { color: #94a3b8; }
+body.dark .ct {
+  background: rgba(15,26,46,0.95);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+body.dark .ct button {
+  background: #1e293b; border-color: #334155; color: #94a3b8;
+}
+body.dark .ct button:hover { background: #334155; }
+body.dark .ct-divider { background: #334155; }
+body.dark .tg { color: #94a3b8; }
+body.dark #legend {
+  background: rgba(15,26,46,0.95);
+  border-color: #334155; color: #94a3b8;
+}
+body.dark #legend b { color: #e2e8f0; }
+
+/* ─── Print ─── */
+@media print {
+  body { background: #fff !important; }
+  .ct, #legend, #tt { display: none !important; }
+  svg { width: 100vw !important; height: 100vh !important; }
+  #print-header {
+    display: block !important; position: fixed; top: 0; left: 0;
+    width: 100%; padding: 10px 20px;
+    font-family: 'Segoe UI', sans-serif; font-size: 14px;
+    color: #1a1f36; border-bottom: 1px solid #ddd;
+    background: #fff; z-index: 9999;
+  }
+  #print-header b { font-size: 18px; }
+}
+#print-header { display: none; }

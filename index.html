@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opportunities Gigamap</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="print-header"><b>Opportunities Gigamap</b></div>
+<svg id="g"></svg>
+<div id="tt"></div>
+
+<!-- Controls -->
+<div class="ct">
+  <button onclick="zi()">+</button>
+  <button onclick="zo()">&minus;</button>
+  <button onclick="rv()">R</button>
+  <div class="ct-divider"></div>
+  <div class="tg on" onclick="tl(this)"><div class="ts"></div><span>Lines</span></div>
+  <div class="ct-divider"></div>
+  <button onclick="toggleDark()" title="Toggle Dark Mode">&#9681;</button>
+  <div class="ct-divider"></div>
+  <button onclick="exportPNG()" title="Export PNG">PNG</button>
+  <button onclick="exportSVG()" title="Export SVG">SVG</button>
+</div>
+
+<!-- Legend -->
+<div id="legend">
+  <b>Legend</b>
+  <div class="lr"><div class="lc" style="background:#1a2a5e;border-radius:50%;"></div> Sector Arc (pillar)</div>
+  <div class="lr"><div class="lc" style="background:#33bce1;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:7px;color:#fff;font-weight:700;">1</div> Numbered Badge (sub-theme)</div>
+  <div class="lr"><div class="lc" style="background:#5a7a9a;"></div> Block (category)</div>
+  <div class="lr"><div class="lc" style="background:#e05555;width:6px;"></div><div class="lc" style="background:#dbb830;width:6px;margin-left:-4px;"></div> Vertical Bars (metrics)</div>
+  <div class="lr"><div class="ld" style="background:#2a8ab5;"></div> Dot (data point)</div>
+  <div class="lr" style="margin-top:6px;font-size:9px;color:#94a3b8;">Curved lines show connections</div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/export.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
